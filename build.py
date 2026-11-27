@@ -111,7 +111,7 @@ def layout(page, body, path):
     is_rtr = page.get("layout") == "rtr"
     canonical = SITE["baseUrl"].rstrip("/") + path
     icon = "/assets/img/rtr/ui/app_icon_180.png" if is_rtr else "/assets/img/fg/icon_180.png"
-    og_image = SITE["baseUrl"].rstrip("/") + (page.get("image") or ("/assets/img/rtr/shots/battle_ember.jpg" if is_rtr else "/assets/img/fg/og.jpg"))
+    og_image = SITE["baseUrl"].rstrip("/") + (page.get("image") or ("/assets/img/rtr/shots/battle_raid.jpg" if is_rtr else "/assets/img/fg/og.jpg"))
     if is_rtr:
         header = f"""<header class="rtr-header">
   <div class="rtr-header-inner">
