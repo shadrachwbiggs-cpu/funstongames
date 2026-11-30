@@ -111,6 +111,10 @@ def layout(page, body, path):
     is_rtr = page.get("layout") == "rtr"
     canonical = SITE["baseUrl"].rstrip("/") + path
     icon = "/assets/img/rtr/ui/app_icon_180.png" if is_rtr else "/assets/img/fg/icon_180.png"
+    # Funston Games pages carry the company logo in the browser tab; Rally the Realm pages keep the game's icon.
+    fav = (f'<link rel="icon" href="{icon}">' if is_rtr else
+           '<link rel="icon" type="image/svg+xml" href="/assets/img/fg/logo.svg">\n'
+           '<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/fg/icon_32.png">')
     og_image = SITE["baseUrl"].rstrip("/") + (page.get("image") or ("/assets/img/rtr/shots/battle_raid.jpg" if is_rtr else "/assets/img/fg/og.jpg"))
     if is_rtr:
         header = f"""<header class="rtr-header">
@@ -147,7 +151,7 @@ def layout(page, body, path):
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{og_image}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{icon}">
+{fav}
 <link rel="apple-touch-icon" href="{icon}">
 <meta name="theme-color" content="#1b1220">
 <meta name="color-scheme" content="dark">
